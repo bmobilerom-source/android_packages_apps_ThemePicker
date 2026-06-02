@@ -94,9 +94,16 @@ public class IconPackOptionProvider {
         }
 
         for (IconPackOption option : optionsByPrefix.values()) {
-            if (option.isValid(mContext)) {
-                mOptions.add(option);
+            if (!option.isValid(mContext)) {
+                continue;
             }
+            if (option.getOverlayPackages().get(OVERLAY_CATEGORY_ICON_ANDROID) != null
+                    && option.getOverlayPackages().get(OVERLAY_CATEGORY_ICON_ANDROID)
+                            .contains("iconify")
+                    && option.getIcons().isEmpty()) {
+                addDefaultPreviewIcons(option);
+            }
+            mOptions.add(option);
         }
     }
 
@@ -106,7 +113,11 @@ public class IconPackOptionProvider {
         IconPackOption option = null;
         try {
             if (!optionsByPrefix.containsKey(prefix)) {
-                option = new IconPackOption(mPm.getApplicationInfo(overlayPackage, 0).loadLabel(mPm).toString());
+                String label = resolveOverlayLabel(overlayPackage);
+                if (label == null) {
+                    label = mPm.getApplicationInfo(overlayPackage, 0).loadLabel(mPm).toString();
+                }
+                option = new IconPackOption(label);
                 optionsByPrefix.put(prefix, option);
             } else {
                 option = optionsByPrefix.get(prefix);
@@ -116,6 +127,34 @@ public class IconPackOptionProvider {
             Log.e(TAG, String.format("Package %s not found", overlayPackage), e);
         }
         return option;
+    }
+
+    private String resolveOverlayLabel(String overlayPackage) {
+        if (overlayPackage.contains("iconify.ipas")) {
+            try {
+                final int ipasIndex = overlayPackage.indexOf(".ipas");
+                final int androidIndex = overlayPackage.indexOf(".android", ipasIndex);
+                if (ipasIndex >= 0 && androidIndex > ipasIndex) {
+                    final String num = overlayPackage.substring(ipasIndex + 5, androidIndex);
+                    final String resName = "iconify_icon_pack_ipas" + num;
+                    final int resId = mContext.getResources().getIdentifier(
+                            resName, "string", mContext.getPackageName());
+                    if (resId != 0) {
+                        return mContext.getString(resId);
+                    }
+                }
+            } catch (Exception e) {
+                Log.w(TAG, "Failed to resolve Iconify label for " + overlayPackage, e);
+            }
+        }
+        if (overlayPackage.contains("icon.sis.iconify")) {
+            final int resId = mContext.getResources().getIdentifier(
+                    "iconify_icon_shape_sis", "string", mContext.getPackageName());
+            if (resId != 0) {
+                return mContext.getString(resId);
+            }
+        }
+        return null;
     }
 
     private Drawable loadIconPreviewDrawable(String drawableName, String packageName)
@@ -129,6 +168,14 @@ public class IconPackOptionProvider {
 
     private void addDefault() {
         IconPackOption option = new IconPackOption(mContext.getString(R.string.default_theme_title), true);
+        addDefaultPreviewIcons(option);
+        option.addOverlayPackage(OVERLAY_CATEGORY_ICON_ANDROID, null);
+        option.addOverlayPackage(OVERLAY_CATEGORY_ICON_SYSUI, null);
+        option.addOverlayPackage(OVERLAY_CATEGORY_ICON_SETTINGS, null);
+        mOptions.add(option);
+    }
+
+    private void addDefaultPreviewIcons(IconPackOption option) {
         try {
             for (String iconName : ICONS_FOR_PREVIEW) {
                 option.addIcon(loadIconPreviewDrawable(iconName, ANDROID_PACKAGE));
@@ -136,10 +183,6 @@ public class IconPackOptionProvider {
         } catch (NameNotFoundException | NotFoundException e) {
             Log.w(TAG, "Didn't find SystemUi package icons, will skip option", e);
         }
-        option.addOverlayPackage(OVERLAY_CATEGORY_ICON_ANDROID, null);
-        option.addOverlayPackage(OVERLAY_CATEGORY_ICON_SYSUI, null);
-        option.addOverlayPackage(OVERLAY_CATEGORY_ICON_SETTINGS, null);
-        mOptions.add(option);
     }
 
 }

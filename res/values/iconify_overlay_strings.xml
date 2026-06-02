@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iconify_icon_pack_ipas1">Aurora</string>
+    <string name="iconify_icon_pack_ipas2">Gradicon</string>
+    <string name="iconify_icon_pack_ipas3">Lorn</string>
+    <string name="iconify_icon_pack_ipas4">Plumpy</string>
+    <string name="iconify_icon_pack_ipas5">Acherus</string>
+    <string name="iconify_icon_pack_ipas6">Circular</string>
+    <string name="iconify_icon_pack_ipas7">Filled</string>
+    <string name="iconify_icon_pack_ipas8">Kai</string>
+    <string name="iconify_icon_pack_ipas9">OOS</string>
+    <string name="iconify_icon_pack_ipas10">Outline</string>
+    <string name="iconify_icon_pack_ipas11">PUI</string>
+    <string name="iconify_icon_pack_ipas12">Rounded</string>
+    <string name="iconify_icon_pack_ipas13">Sam</string>
+    <string name="iconify_icon_pack_ipas14">Victor</string>
+    <string name="iconify_icon_shape_sis">Soft Icons</string>
+</resources>

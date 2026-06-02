@@ -144,6 +144,11 @@ public class IconPackOption implements CustomizationOption<IconPackOption> {
         mIcons.add(previewIcon);
     }
 
+    /** @return preview drawables used for the picker tile (may be empty). */
+    public List<Drawable> getIcons() {
+        return mIcons;
+    }
+
     public void addOverlayPackage(String category, String overlayPackage) {
         mOverlayPackageNames.put(category, overlayPackage);
     }
@@ -156,6 +161,17 @@ public class IconPackOption implements CustomizationOption<IconPackOption> {
      * @return whether this icon option has overlays and previews for all the required packages
      */
     public boolean isValid(Context context) {
+        if (mIsDefault) {
+            return true;
+        }
+        final String androidOverlay = mOverlayPackageNames.get(OVERLAY_CATEGORY_ICON_ANDROID);
+        if (androidOverlay == null) {
+            return false;
+        }
+        // Iconify IPAS packs ship as framework-only overlays (no Settings/SystemUI siblings).
+        if (androidOverlay.contains("iconify")) {
+            return true;
+        }
         return mOverlayPackageNames.keySet().size() ==
                 ResourceConstants.getPackagesToOverlay(context).length;
     }

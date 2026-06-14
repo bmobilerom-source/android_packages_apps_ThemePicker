@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (C) 2025 The LineageOS Project
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~      http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<resources>
+    <array name="lineage_extended_color_bundles">
+        <item>slate</item>
+        <item>coral</item>
+        <item>mint</item>
+        <item>cobalt</item>
+        <item>amber</item>
+        <item>lavender</item>
+        <item>teal</item>
+        <item>ruby</item>
+        <item>sage</item>
+        <item>plum</item>
+        <item>sand</item>
+        <item>ocean</item>
+        <item>rose</item>
+        <item>copper</item>
+        <item>frost</item>
+        <item>olive</item>
+        <item>grape</item>
+        <item>peach</item>
+        <item>pine</item>
+        <item>graphite</item>
+    </array>
+</resources>

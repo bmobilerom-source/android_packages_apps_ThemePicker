@@ -384,7 +384,8 @@ class ColorProvider(private val context: Context, stubPackageName: String) :
         builder.index = index
         builder.source = ColorOptionsProvider.COLOR_SOURCE_PRESET
         builder.type = type
-        val colorFromStub = getItemColorFromStub(COLOR_BUNDLE_MAIN_COLOR_PREFIX, bundleName)
+        val rawColorFromStub = getItemColorFromStub(COLOR_BUNDLE_MAIN_COLOR_PREFIX, bundleName)
+        val colorFromStub = MonetSeedColorTransform.enhanceForBundle(bundleName, rawColorFromStub)
         var darkColorScheme = ColorScheme(colorFromStub, /* darkTheme= */ true)
         var lightColorScheme = ColorScheme(colorFromStub, /* darkTheme= */ false)
         val lightColor = lightColorScheme.accentColor

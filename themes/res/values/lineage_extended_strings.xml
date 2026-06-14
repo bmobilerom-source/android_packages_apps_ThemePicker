@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (C) 2025 The LineageOS Project
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~      http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<resources>
+    <string name="slate_color_name">Slate</string>
+    <string name="coral_color_name">Coral</string>
+    <string name="mint_color_name">Mint</string>
+    <string name="cobalt_color_name">Cobalt</string>
+    <string name="amber_color_name">Amber</string>
+    <string name="lavender_color_name">Lavender</string>
+    <string name="teal_color_name">Teal</string>
+    <string name="ruby_color_name">Ruby</string>
+    <string name="sage_color_name">Sage</string>
+    <string name="plum_color_name">Plum</string>
+    <string name="sand_color_name">Sand</string>
+    <string name="ocean_color_name">Ocean</string>
+    <string name="rose_color_name">Rose</string>
+    <string name="copper_color_name">Copper</string>
+    <string name="frost_color_name">Frost</string>
+    <string name="olive_color_name">Olive</string>
+    <string name="grape_color_name">Grape</string>
+    <string name="peach_color_name">Peach</string>
+    <string name="pine_color_name">Pine</string>
+    <string name="graphite_color_name">Graphite</string>
+
+    <string name="bundle_name_slate" translatable="false">@string/slate_color_name</string>
+    <string name="bundle_name_coral" translatable="false">@string/coral_color_name</string>
+    <string name="bundle_name_mint" translatable="false">@string/mint_color_name</string>
+    <string name="bundle_name_cobalt" translatable="false">@string/cobalt_color_name</string>
+    <string name="bundle_name_amber" translatable="false">@string/amber_color_name</string>
+    <string name="bundle_name_lavender" translatable="false">@string/lavender_color_name</string>
+    <string name="bundle_name_teal" translatable="false">@string/teal_color_name</string>
+    <string name="bundle_name_ruby" translatable="false">@string/ruby_color_name</string>
+    <string name="bundle_name_sage" translatable="false">@string/sage_color_name</string>
+    <string name="bundle_name_plum" translatable="false">@string/plum_color_name</string>
+    <string name="bundle_name_sand" translatable="false">@string/sand_color_name</string>
+    <string name="bundle_name_ocean" translatable="false">@string/ocean_color_name</string>
+    <string name="bundle_name_rose" translatable="false">@string/rose_color_name</string>
+    <string name="bundle_name_copper" translatable="false">@string/copper_color_name</string>
+    <string name="bundle_name_frost" translatable="false">@string/frost_color_name</string>
+    <string name="bundle_name_olive" translatable="false">@string/olive_color_name</string>
+    <string name="bundle_name_grape" translatable="false">@string/grape_color_name</string>
+    <string name="bundle_name_peach" translatable="false">@string/peach_color_name</string>
+    <string name="bundle_name_pine" translatable="false">@string/pine_color_name</string>
+    <string name="bundle_name_graphite" translatable="false">@string/graphite_color_name</string>
+
+    <string name="color_style_lavender" translatable="false">SPRITZ</string>
+    <string name="color_style_ruby" translatable="false">VIBRANT</string>
+    <string name="color_style_plum" translatable="false">EXPRESSIVE</string>
+    <string name="color_style_rose" translatable="false">SPRITZ</string>
+    <string name="color_style_frost" translatable="false">SPRITZ</string>
+    <string name="color_style_grape" translatable="false">VIBRANT</string>
+    <string name="color_style_peach" translatable="false">EXPRESSIVE</string>
+</resources>

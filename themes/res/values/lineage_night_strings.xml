@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (C) 2025 The LineageOS Project
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~      http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<resources>
+    <string name="night_ember_color_name">Ember</string>
+    <string name="night_forest_color_name">Forest</string>
+    <string name="night_ocean_color_name">Abyss</string>
+    <string name="night_violet_color_name">Violet</string>
+    <string name="night_steel_color_name">Steel</string>
+    <string name="night_wine_color_name">Wine</string>
+    <string name="night_moss_color_name">Moss</string>
+    <string name="night_ink_color_name">Ink</string>
+    <string name="night_copper_color_name">Burnish</string>
+    <string name="night_aurora_color_name">Aurora</string>
+
+    <string name="bundle_name_night_ember" translatable="false">@string/night_ember_color_name</string>
+    <string name="bundle_name_night_forest" translatable="false">@string/night_forest_color_name</string>
+    <string name="bundle_name_night_ocean" translatable="false">@string/night_ocean_color_name</string>
+    <string name="bundle_name_night_violet" translatable="false">@string/night_violet_color_name</string>
+    <string name="bundle_name_night_steel" translatable="false">@string/night_steel_color_name</string>
+    <string name="bundle_name_night_wine" translatable="false">@string/night_wine_color_name</string>
+    <string name="bundle_name_night_moss" translatable="false">@string/night_moss_color_name</string>
+    <string name="bundle_name_night_ink" translatable="false">@string/night_ink_color_name</string>
+    <string name="bundle_name_night_copper" translatable="false">@string/night_copper_color_name</string>
+    <string name="bundle_name_night_aurora" translatable="false">@string/night_aurora_color_name</string>
+
+    <string name="color_style_night_violet" translatable="false">VIBRANT</string>
+    <string name="color_style_night_steel" translatable="false">MONOCHROMATIC</string>
+    <string name="color_style_night_wine" translatable="false">SPRITZ</string>
+    <string name="color_style_night_copper" translatable="false">MONOCHROMATIC</string>
+    <string name="color_style_night_aurora" translatable="false">EXPRESSIVE</string>
+</resources>

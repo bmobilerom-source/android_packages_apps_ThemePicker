@@ -32,6 +32,8 @@
         <!-- Specific intents Wallpaper picker query for -->
         <!-- Package for theme stub -->
         <package android:name="com.android.customization.themes" />
+        <!-- PhotoWidget shortcut from Wallpaper & style -->
+        <package android:name="com.fibelatti.photowidget" />
         <!-- Intent filter with action SET_WALLPAPER -->
         <intent>
             <action android:name="android.intent.action.SET_WALLPAPER" />

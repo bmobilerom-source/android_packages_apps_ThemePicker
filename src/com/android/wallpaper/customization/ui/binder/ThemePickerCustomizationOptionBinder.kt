@@ -17,6 +17,7 @@
 package com.android.wallpaper.customization.ui.binder
 
 import android.content.Context
+import android.util.Log
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
@@ -24,10 +25,21 @@ import android.widget.TextView
 import androidx.constraintlayout.widget.ConstraintSet
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
+import androidx.fragment.app.FragmentActivity
+import androidx.fragment.app.commit
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.android.customization.model.CustomizationManager.OptionsFetchedListener
+import com.android.customization.model.font.FontManager
+import com.android.customization.model.font.FontOption
+import com.android.customization.model.iconpack.IconPackManager
+import com.android.customization.model.iconpack.IconPackOption
+import com.android.customization.model.theme.OverlayManagerCompat
+import com.android.customization.picker.font.FontFragment
+import com.android.customization.picker.iconpack.IconPackFragment
+import com.android.customization.picker.photowidget.PhotoWidgetIntentUtil
 import com.android.customization.picker.clock.shared.ClockSize
 import com.android.customization.picker.clock.ui.view.ClockConstraintLayoutHostView
 import com.android.customization.picker.clock.ui.view.ClockConstraintLayoutHostView.Companion.addClockViews
@@ -48,6 +60,7 @@ import com.android.wallpaper.picker.customization.ui.binder.DefaultCustomization
 import com.android.wallpaper.picker.customization.ui.util.CustomizationOptionUtil.CustomizationOption
 import com.android.wallpaper.picker.customization.ui.viewmodel.ColorUpdateViewModel
 import com.android.wallpaper.picker.customization.ui.viewmodel.CustomizationPickerViewModel2
+import com.android.wallpaper.R as WallpaperR
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.Dispatchers
@@ -103,6 +116,23 @@ constructor(private val defaultCustomizationOptionsBinder: DefaultCustomizationO
             optionShortcut?.findViewById<ImageView>(
                 R.id.option_entry_keyguard_quick_affordance_icon_2
             )
+
+        val optionIcon =
+            lockScreenCustomizationOptionEntries
+                .find { it.first == ThemePickerLockCustomizationOption.ICON }
+                ?.second
+        val optionIconDescription =
+            optionIcon?.findViewById<TextView>(R.id.option_entry_icon_pack_description)
+        val optionIconThumbnail = optionIcon?.findViewById<ImageView>(R.id.option_icon)
+
+        val optionFont =
+            lockScreenCustomizationOptionEntries
+                .find { it.first == ThemePickerLockCustomizationOption.FONT }
+                ?.second
+        val optionFontDescription =
+            optionFont?.findViewById<TextView>(R.id.option_entry_font_description)
+        val optionFontThumbnail =
+            optionFont?.findViewById<View>(R.id.option_entry_font_icon_container)
 
         val optionColors =
             homeScreenCustomizationOptionEntries
@@ -160,6 +190,27 @@ constructor(private val defaultCustomizationOptionsBinder: DefaultCustomizationO
                         }
                         optionShortcutIcon2?.isVisible = summary.icon2 != null
                     }
+                }
+
+                launch {
+                    bindIconPackEntry(view.context, optionIcon, optionIconDescription, optionIconThumbnail)
+                }
+
+                launch {
+                    bindFontEntry(view.context, optionFont, optionFontDescription, optionFontThumbnail)
+                }
+
+                launch {
+                    val photoWidgetClickListener =
+                        View.OnClickListener { PhotoWidgetIntentUtil.launch(view.context) }
+                    lockScreenCustomizationOptionEntries
+                        .find { it.first == ThemePickerLockCustomizationOption.PHOTO_WIDGET }
+                        ?.second
+                        ?.setOnClickListener(photoWidgetClickListener)
+                    homeScreenCustomizationOptionEntries
+                        .find { it.first == ThemePickerHomeCustomizationOption.PHOTO_WIDGET }
+                        ?.second
+                        ?.setOnClickListener(photoWidgetClickListener)
                 }
 
                 launch {
@@ -239,6 +290,100 @@ constructor(private val defaultCustomizationOptionsBinder: DefaultCustomizationO
                     Dispatchers.IO,
                 )
             }
+    }
+
+    private fun bindIconPackEntry(
+        context: Context,
+        entry: View?,
+        descriptionView: TextView?,
+        thumbnailView: ImageView?,
+    ) {
+        entry ?: return
+        val iconPackManager =
+            IconPackManager.getInstance(context, OverlayManagerCompat(context))
+        if (!iconPackManager.isAvailable) {
+            return
+        }
+
+        entry.setOnClickListener {
+            navigateToCustomizationFragment(
+                context,
+                IconPackFragment.newInstance(context.getString(R.string.preview_name_icon)),
+            )
+        }
+
+        iconPackManager.fetchOptions(
+            object : OptionsFetchedListener<IconPackOption> {
+                override fun onOptionsLoaded(options: List<IconPackOption>) {
+                    if (options.isEmpty()) {
+                        return
+                    }
+                    val activeOption =
+                        options.firstOrNull { it.isActive(iconPackManager) } ?: options[0]
+                    descriptionView?.text = activeOption.title
+                    thumbnailView?.let { activeOption.bindThumbnailTile(it) }
+                }
+
+                override fun onError(throwable: Throwable?) {
+                    if (throwable != null) {
+                        Log.e(TAG, "Error loading icon options", throwable)
+                    }
+                    descriptionView?.setText(R.string.something_went_wrong)
+                    thumbnailView?.isVisible = false
+                }
+            },
+            /* reload= */ true,
+        )
+    }
+
+    private fun bindFontEntry(
+        context: Context,
+        entry: View?,
+        descriptionView: TextView?,
+        thumbnailView: View?,
+    ) {
+        entry ?: return
+        val fontManager = FontManager.getInstance(context, OverlayManagerCompat(context))
+        if (!fontManager.isAvailable) {
+            return
+        }
+
+        entry.setOnClickListener {
+            navigateToCustomizationFragment(
+                context,
+                FontFragment.newInstance(context.getString(R.string.preview_name_font)),
+            )
+        }
+
+        fontManager.fetchOptions(
+            object : OptionsFetchedListener<FontOption> {
+                override fun onOptionsLoaded(options: List<FontOption>) {
+                    if (options.isEmpty()) {
+                        return
+                    }
+                    val activeOption =
+                        options.firstOrNull { fontManager.isActive(it) } ?: options[0]
+                    descriptionView?.text = activeOption.title
+                    thumbnailView?.let { activeOption.bindThumbnailTile(it) }
+                }
+
+                override fun onError(throwable: Throwable?) {
+                    if (throwable != null) {
+                        Log.e(TAG, "Error loading font options", throwable)
+                    }
+                    descriptionView?.setText(R.string.something_went_wrong)
+                    thumbnailView?.isVisible = false
+                }
+            },
+            /* reload= */ true,
+        )
+    }
+
+    private fun navigateToCustomizationFragment(context: Context, fragment: androidx.fragment.app.Fragment) {
+        (context as? FragmentActivity)?.supportFragmentManager?.commit {
+            replace(WallpaperR.id.fragment_container, fragment)
+            addToBackStack(null)
+        }
     }
 
     override fun bindClockPreview(
@@ -327,4 +472,8 @@ constructor(private val defaultCustomizationOptionsBinder: DefaultCustomizationO
     }
 
     data class Quadruple<A, B, C, D>(val first: A, val second: B, val third: C, val fourth: D)
+
+    companion object {
+        private const val TAG = "ThemePickerOptionsBinder"
+    }
 }

@@ -30,6 +30,7 @@ import com.android.customization.picker.grid.domain.interactor.GridInteractor;
 import com.android.customization.picker.grid.ui.section.GridSectionController;
 import com.android.customization.picker.notifications.ui.section.NotificationSectionController;
 import com.android.customization.picker.notifications.ui.viewmodel.NotificationSectionViewModel;
+import com.android.customization.picker.photowidget.ui.section.PhotoWidgetSectionController;
 import com.android.customization.picker.preview.ui.section.PreviewWithClockCarouselSectionController;
 import com.android.customization.picker.preview.ui.section.PreviewWithThemeSectionController;
 import com.android.customization.picker.quickaffordance.ui.section.KeyguardQuickAffordanceSectionController;
@@ -198,6 +199,9 @@ public final class DefaultCustomizationSections implements CustomizationSections
                         FontManager.getInstance(activity, new OverlayManagerCompat(activity)),
                         sectionNavigationController));
 
+                // PhotoWidget shortcut (com.fibelatti.photowidget).
+                sectionControllers.add(new PhotoWidgetSectionController());
+
                 // Notifications section.
                 sectionControllers.add(
                         new NotificationSectionController(
@@ -244,6 +248,9 @@ public final class DefaultCustomizationSections implements CustomizationSections
                 sectionControllers.add(new FontSectionController(
                         FontManager.getInstance(activity, new OverlayManagerCompat(activity)),
                         sectionNavigationController));
+
+                // PhotoWidget shortcut (com.fibelatti.photowidget).
+                sectionControllers.add(new PhotoWidgetSectionController());
 
                 // Icon shape selection section.
                 sectionControllers.add(new IconShapeSectionController(

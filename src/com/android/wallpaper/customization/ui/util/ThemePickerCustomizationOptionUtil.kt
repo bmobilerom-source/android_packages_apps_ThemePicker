@@ -16,11 +16,15 @@
 
 package com.android.wallpaper.customization.ui.util
 
+import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.LinearLayout
+import com.android.customization.model.font.FontManager
+import com.android.customization.model.iconpack.IconPackManager
+import com.android.customization.model.theme.OverlayManagerCompat
 import com.android.customization.picker.mode.shared.util.DarkModeLifecycleUtil
 import com.android.themepicker.R
 import com.android.wallpaper.model.Screen
@@ -43,6 +47,9 @@ constructor(private val defaultCustomizationOptionUtil: DefaultCustomizationOpti
     enum class ThemePickerLockCustomizationOption : CustomizationOptionUtil.CustomizationOption {
         CLOCK,
         SHORTCUTS,
+        ICON,
+        FONT,
+        PHOTO_WIDGET,
         SHOW_NOTIFICATIONS,
         MORE_LOCK_SCREEN_SETTINGS,
     }
@@ -51,6 +58,7 @@ constructor(private val defaultCustomizationOptionUtil: DefaultCustomizationOpti
         COLORS,
         APP_SHAPE_GRID,
         THEMED_ICONS,
+        PHOTO_WIDGET,
     }
 
     override fun getOptionEntries(
@@ -61,7 +69,8 @@ constructor(private val defaultCustomizationOptionUtil: DefaultCustomizationOpti
         val defaultOptionEntries =
             defaultCustomizationOptionUtil.getOptionEntries(screen, optionContainer, layoutInflater)
         return when (screen) {
-            LOCK_SCREEN ->
+            LOCK_SCREEN -> {
+                val context = optionContainer.context
                 buildList {
                     addAll(defaultOptionEntries)
                     add(
@@ -76,6 +85,35 @@ constructor(private val defaultCustomizationOptionUtil: DefaultCustomizationOpti
                         ThemePickerLockCustomizationOption.SHORTCUTS to
                             layoutInflater.inflate(
                                 R.layout.customization_option_entry_keyguard_quick_affordance,
+                                optionContainer,
+                                false,
+                            )
+                    )
+                    if (isIconPackAvailable(context)) {
+                        add(
+                            ThemePickerLockCustomizationOption.ICON to
+                                layoutInflater.inflate(
+                                    R.layout.customization_option_entry_icon_pack,
+                                    optionContainer,
+                                    false,
+                                )
+                        )
+                    }
+                    if (isFontAvailable(context)) {
+                        add(
+                            ThemePickerLockCustomizationOption.FONT to
+                                layoutInflater.inflate(
+                                    R.layout.customization_option_entry_font,
+                                    optionContainer,
+                                    false,
+                                )
+                        )
+                    }
+                    // Always show; launch fails gracefully if PhotoWidget is not installed.
+                    add(
+                        ThemePickerLockCustomizationOption.PHOTO_WIDGET to
+                            layoutInflater.inflate(
+                                R.layout.customization_option_entry_photo_widget,
                                 optionContainer,
                                 false,
                             )
@@ -97,6 +135,7 @@ constructor(private val defaultCustomizationOptionUtil: DefaultCustomizationOpti
                             )
                     )
                 }
+            }
             HOME_SCREEN ->
                 buildList {
                     addAll(defaultOptionEntries)
@@ -120,6 +159,14 @@ constructor(private val defaultCustomizationOptionUtil: DefaultCustomizationOpti
                         ThemePickerHomeCustomizationOption.THEMED_ICONS to
                             layoutInflater.inflate(
                                 R.layout.customization_option_entry_themed_icons,
+                                optionContainer,
+                                false,
+                            )
+                    )
+                    add(
+                        ThemePickerHomeCustomizationOption.PHOTO_WIDGET to
+                            layoutInflater.inflate(
+                                R.layout.customization_option_entry_photo_widget,
                                 optionContainer,
                                 false,
                             )
@@ -199,4 +246,12 @@ constructor(private val defaultCustomizationOptionUtil: DefaultCustomizationOpti
                     "Customization option $option does not have a bottom sheet view"
                 )
         }.let { layoutInflater.inflate(it, bottomSheetContainer, false) }
+
+    private fun isIconPackAvailable(context: Context): Boolean {
+        return IconPackManager.getInstance(context, OverlayManagerCompat(context)).isAvailable
+    }
+
+    private fun isFontAvailable(context: Context): Boolean {
+        return FontManager.getInstance(context, OverlayManagerCompat(context)).isAvailable
+    }
 }

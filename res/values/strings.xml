@@ -170,6 +170,10 @@
     <!-- Title of a page that shows the user the preview of a font selection [CHAR_LIMIT=20] -->
     <string name="preview_name_font">Font</string>
 
+    <!-- PhotoWidget shortcut on Wallpaper & style (below Font) [CHAR_LIMIT=30] -->
+    <string name="photo_widget_section_title">PhotoWidget</string>
+    <string name="photo_widget_section_description">Home screen photo widgets</string>
+
     <!-- Title of a page that shows the user the preview of a set of icons [CHAR_LIMIT=20] -->
     <string name="preview_name_icon">Icon</string>
 
